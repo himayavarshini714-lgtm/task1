@@ -1,0 +1,23 @@
+from scapy.all import sniff, IP, TCP, UDP
+
+def packet_callback(packet):
+    if IP in packet:
+        src = packet[IP].src
+        dst = packet[IP].dst
+        proto = packet[IP].proto
+
+        print("\nPacket captured:")
+        print("Source IP:", src)
+        print("Destination IP:", dst)
+        print("Protocol:", proto)
+
+        if TCP in packet:
+            print("Protocol Type: TCP")
+            print("Payload:", bytes(packet[TCP].payload))
+        elif UDP in packet:
+            print("Protocol Type: UDP")
+            print("Payload:", bytes(packet[UDP].payload))
+        else:
+            print("Other protocol")
+
+sniff(prn=packet_callback, count=10)
